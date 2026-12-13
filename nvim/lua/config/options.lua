@@ -53,7 +53,7 @@ vim.opt.smartcase = true
 vim.opt.signcolumn = "yes"
 
 -- vertical ruler
-vim.opt.colorcolumn = "100"
+vim.opt.colorcolumn = "120"
 
 -- Decrease update time
 vim.opt.updatetime = 250
@@ -89,6 +89,10 @@ vim.opt.termguicolors = true
 
 vim.opt.swapfile = false
 
+vim.opt.langmap =
+  [[йq,цw,уf,кp,еg,нj,гl,шu,щy,з\;,фa,ыr,вs,аt,пd,рh,оn,лe,дi,жo,яz,чx,сc,мv,иb,тk,ьm,б\,,ю.,ЙQ,ЦW,УF,КP,ЕG,НJ,ГL,ШU,ЩY,З:,ФA,ЫR,ВS,АT,ПD,РH,ОN,ЛE,ДI,ЖO,ЯZ,ЧX,СC,МV,ИB,ТK,ЬM,Б<,Ю>]]
+vim.opt.langremap = false
+
 vim.g.loaded_netrw = false
 vim.g.loaded_netrwPlugin = 1
 
@@ -99,22 +103,31 @@ vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 
 vim.filetype.add({
-    extension = {
-        env = "sh",
-        md = "markdown.pandoc",
-        ebnf = "ebnf",
-        tgz = "zip",
-    },
-    pattern = {
-        ["[jt]sconfig.*.json"] = "jsonc",
-        ["%.env%.[%w_.-]+"] = "sh",
-    },
+  extension = {
+    env = "sh",
+    md = "markdown",
+    ebnf = "ebnf",
+    tgz = "zip",
+    log = "log",
+  },
+  filename = {
+    ["ya.make"] = "yamake",
+    ["ya.make.inc"] = "yamake",
+    ["ya.inc"] = "yamake",
+    ["include.inc"] = "yamake",
+    ["recipe.inc"] = "yamake",
+    ["dependency_management.inc"] = "yamake",
+  },
+  pattern = {
+    ["[jt]sconfig.*.json"] = "jsonc",
+    ["%.env%.[%w_.-]+"] = "sh",
+  },
 })
 
 local _open_floating_preview = vim.lsp.util.open_floating_preview
 ---@diagnostic disable-next-line: duplicate-set-field
 vim.lsp.util.open_floating_preview = function(contents, syntax, opts, ...)
-    opts = opts or {}
-    opts.border = opts.border or 'rounded' -- or whichever border kind you want
-    return _open_floating_preview(contents, syntax, opts, ...)
+  opts = opts or {}
+  opts.border = opts.border or "rounded" -- or whichever border kind you want
+  return _open_floating_preview(contents, syntax, opts, ...)
 end

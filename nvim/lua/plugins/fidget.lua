@@ -1,3 +1,3 @@
 return {
-  { "j-hui/fidget.nvim", opts = {}, event = "LspAttach" },
+	{ "j-hui/fidget.nvim", opts = {}, event = "LspAttach" },
 }
